@@ -95,10 +95,9 @@ const KENYA_PRICE_TABLES = [
     slug: "3-day-amboseli",
     title: "3-Day Amboseli",
     seasons: [
-      { label: "22 Dec – 02 Jan 2026", "2-3 pax": "$945",   "4-5 pax": "$795", "6 pax": "$745" },
-      { label: "03 Jan – 31 Mar 2026", "2-3 pax": "$865",   "4-5 pax": "$790", "6 pax": "$695" },
-      { label: "01 Apr – 31 May 2026", "2-3 pax": "$795",   "4-5 pax": "$675", "6 pax": "$630" },
-      { label: "15 Jun – 31 Oct 2026", "2-3 pax": "$985",   "4-5 pax": "$840", "6 pax": "$765" },
+      
+            { label: "1 Nov – 31 Dec 2026", "2-3 pax": "$1342",   "4-5 pax": "$1144", "6 pax": "$1041" },
+           { label: "1 Jan – 30 Mar 2027", "2-3 pax": "$1342",   "4-5 pax": "$1144", "6 pax": "$1041" },
     ],
   },
   {
