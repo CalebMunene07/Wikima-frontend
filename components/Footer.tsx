@@ -11,9 +11,9 @@ const SOCIAL_LINKS = {
   tiktok: "https://www.tiktok.com/@wikima.safari?_r=1&_t=ZS-97FjBqR4Qcf",
   youtube: "https://youtube.com/@wikimasafari",
   twitter: "https://x.com/Wikimasafari",
-  whatsapp: "https://wa.me/254141519364",
-  whatsappGreeting: "https://wa.me/254141519364?text=Hi%20Wikima%20Safari!%20I%27d%20like%20to%20enquire%20about%20a%20safari.",
-  whatsappShort: "https://wa.me/254141519364?text=Hi%20Wikima%20Safari!",
+  whatsapp: "https://wa.me/254141519367",
+  whatsappGreeting: "https://wa.me/254141519367?text=Hi%20Wikima%20Safari!%20I%27d%20like%20to%20enquire%20about%20a%20safari.",
+  whatsappShort: "https://wa.me/254141519367?text=Hi%20Wikima%20Safari!",
 };
 
 const TikTokIcon = ({ size = 20 }: { size?: number }) => (
