@@ -62,6 +62,7 @@ const photos = [
   { src: "/assets/photos/gazzele.jpeg", alt: "" },
   { src: "/assets/photos/Client 1.jpeg", alt: "" },
   { src: "/assets/photos/Client 2.jpeg", alt: "" },
+  { src: "/assets/photos/Mombasa.jpeg", alt: "" },
   { src: "/assets/photos/logo.png", alt: "" },
   
 
