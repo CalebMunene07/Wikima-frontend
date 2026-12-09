@@ -65,7 +65,7 @@ const photos = [
   { src: "/assets/photos/Mombasa.jpg", alt: "" },
   { src: "/assets/photos/logo.png", alt: "" },
   { src: "/assets/photos/Mbasa.jpg", alt: "" },
-
+  { src: "/assets/photos/Ocean.jpg", alt: "" },
 
   ];
 
