@@ -161,65 +161,88 @@ const getGroupPrices = (value: string) =>
                     </select>
                   </div>
                 </div>
-                <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
-                  <table className="w-full min-w-[600px] text-sm text-left">
-                    <thead className="bg-[#4B5320] text-white">
-                      <tr>
-                        <th className="px-5 py-4 font-bold">
-                          Travel Season / Package
-                        </th>
-                        <th className="px-5 py-4 font-bold">
-                          {visitorType === "resident"
-                            ? "Resident Rate (KES)"
-                            : "Non-Resident Rate (USD)"}
-                        </th>
-                        <th className="px-5 py-4 font-bold">
-                          Package Includes
-                        </th>
-                      </tr>
-                    </thead>
+                
+{hasGroupPricing ? (
+  <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+    <table className="w-full min-w-[600px] text-sm text-left">
+      <thead className="bg-[#4B5320] text-white">
+        <tr>
+          <th className="px-5 py-4">Travel Season</th>
+          <th className="px-5 py-4">2–3 People</th>
+          <th className="px-5 py-4">4–5 People</th>
+          <th className="px-5 py-4">6 People</th>
+        </tr>
+      </thead>
+      <tbody>
+        {tour.pricing.map((pkg, index) => {
+          const prices = getGroupPrices(
+            visitorType === "resident" ? pkg.priceKES : pkg.priceUSD
+          );
+          const currency = visitorType === "resident" ? "KSh " : "$";
 
-                    <tbody>
-                      {tour.pricing.map((pkg, index) => (
-                        <tr
-                          key={pkg.tier}
-                          className={`border-t border-gray-100 ${
-                            index % 2 === 0 ? "bg-white" : "bg-gray-50"
-                          }`}
-                        >
-                          <td className="px-5 py-5 font-bold text-gray-800 align-top">
-                            {pkg.tier}
-                          </td>
+          return (
+            <tr
+              key={pkg.tier}
+              className={`border-t border-gray-100 ${
+                index % 2 === 0 ? "bg-white" : "bg-gray-50"
+              }`}
+            >
+              <td className="px-5 py-4 font-bold text-gray-800">
+                {pkg.tier}
+              </td>
+              {[0, 1, 2].map((i) => (
+                <td key={i} className="px-5 py-4 font-bold text-[#4B5320]">
+                  {prices[i] ? `${currency}${prices[i]}` : "—"}
+                </td>
+              ))}
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+) : (
+  <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+    <table className="w-full min-w-[500px] text-sm text-left">
+      <thead className="bg-[#4B5320] text-white">
+        <tr>
+          <th className="px-5 py-4">Travel Season / Package</th>
+          <th className="px-5 py-4">
+            {visitorType === "resident" ? "Resident Rate (KES)" : "Non-Resident Rate (USD)"}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {tour.pricing.map((pkg, index) => (
+          <tr
+            key={pkg.tier}
+            className={`border-t border-gray-100 ${
+              index % 2 === 0 ? "bg-white" : "bg-gray-50"
+            }`}
+          >
+            <td className="px-5 py-4 font-bold text-gray-800">{pkg.tier}</td>
+            <td className="px-5 py-4 font-black text-[#4B5320]">
+              {visitorType === "resident" ? pkg.priceKES : pkg.priceUSD}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
 
-                          <td className="px-5 py-5 align-top">
-                            <span className="text-xl font-black text-[#4B5320]">
-                              {visitorType === "resident"
-                                ? pkg.priceKES
-                                : pkg.priceUSD}
-                            </span>
-                          </td>
+<div className="mt-6 rounded-2xl border border-gray-200 bg-gray-50 p-5">
+  <h4 className="font-bold text-gray-900 mb-3">Package Includes</h4>
+  <ul className="space-y-2">
+    {tour.pricing[0].includes.map((item) => (
+      <li key={item} className="flex items-start gap-2 text-sm text-gray-700">
+        <CheckCircle2 size={15} className="text-[#4B5320] shrink-0 mt-0.5" />
+        <span>{item}</span>
+      </li>
+    ))}
+  </ul>
+</div>
 
-                          <td className="px-5 py-5 align-top">
-                            <ul className="space-y-2">
-                              {pkg.includes.map((item) => (
-                                <li
-                                  key={item}
-                                  className="flex items-start gap-2 text-sm text-gray-700"
-                                >
-                                  <CheckCircle2
-                                    size={15}
-                                    className="text-[#4B5320] shrink-0 mt-0.5"
-                                  />
-                                  <span>{item}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
 
               </div>
             )}
