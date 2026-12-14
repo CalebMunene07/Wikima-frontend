@@ -154,69 +154,68 @@ export default function TourDetailClient({ id }: { id: string }) {
                     </select>
                   </div>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {tour.pricing.map((pkg) => (
-                    <div
-                      key={pkg.tier}
-                      className="rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300"
-                    >
-                      <div className="bg-[#4B5320] px-6 py-4">
-                        <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-white/60 mb-0.5">
-                          {pkg.tier} Package
-                        </p>
-                        <p className="text-white font-bold text-lg">{tour.title}</p>
-                        <p className="text-white/50 text-xs">{tour.duration}</p>
-                      </div>
+                <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+                  <table className="w-full min-w-[600px] text-sm text-left">
+                    <thead className="bg-[#4B5320] text-white">
+                      <tr>
+                        <th className="px-5 py-4 font-bold">
+                          Travel Season / Package
+                        </th>
+                        <th className="px-5 py-4 font-bold">
+                          {visitorType === "resident"
+                            ? "Resident Rate (KES)"
+                            : "Non-Resident Rate (USD)"}
+                        </th>
+                        <th className="px-5 py-4 font-bold">
+                          Package Includes
+                        </th>
+                      </tr>
+                    </thead>
 
-                      <div className="bg-gray-50 px-6 py-3 border-b border-gray-100">
-                        <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400">
-                          Starting From
-                        </p>
-                      </div>
+                    <tbody>
+                      {tour.pricing.map((pkg, index) => (
+                        <tr
+                          key={pkg.tier}
+                          className={`border-t border-gray-100 ${
+                            index % 2 === 0 ? "bg-white" : "bg-gray-50"
+                          }`}
+                        >
+                          <td className="px-5 py-5 font-bold text-gray-800 align-top">
+                            {pkg.tier}
+                          </td>
 
-                      <div className="px-6 py-5 border-b border-gray-100">
-                        {visitorType === "resident" ? (
-                          <div>
-                            <div className="flex items-center gap-1.5 mb-1">
-                              <span className="text-base">🇰🇪</span>
-                              <span className="text-[10px] font-bold tracking-widest uppercase text-gray-400">
-                                Resident Rate (KES)
-                              </span>
-                            </div>
-                            <p className="text-3xl font-black text-[#4B5320]">{pkg.priceKES}</p>
-                          </div>
-                        ) : (
-                          <div>
-                            <div className="flex items-center gap-1.5 mb-1">
-                              <span className="text-base">🌍</span>
-                              <span className="text-[10px] font-bold tracking-widest uppercase text-gray-400">
-                                Non-Resident Rate (USD)
-                              </span>
-                            </div>
-                            <p className="text-3xl font-black text-gray-900">{pkg.priceUSD}</p>
-                          </div>
-                        )}
-                      </div>
+                          <td className="px-5 py-5 align-top">
+                            <span className="text-xl font-black text-[#4B5320]">
+                              {visitorType === "resident"
+                                ? pkg.priceKES
+                                : pkg.priceUSD}
+                            </span>
+                          </td>
 
-                      <div className="px-6 py-5">
-                        <p className="text-[10px] font-bold tracking-widest uppercase text-gray-400 mb-3">
-                          Includes
-                        </p>
-                        <ul className="space-y-2">
-                          {pkg.includes.map((item) => (
-                            <li key={item} className="flex items-start gap-2 text-sm text-gray-700">
-                              <CheckCircle2 size={14} className="text-[#4B5320] shrink-0 mt-0.5" />
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  ))}
+                          <td className="px-5 py-5 align-top">
+                            <ul className="space-y-2">
+                              {pkg.includes.map((item) => (
+                                <li
+                                  key={item}
+                                  className="flex items-start gap-2 text-sm text-gray-700"
+                                >
+                                  <CheckCircle2
+                                    size={15}
+                                    className="text-[#4B5320] shrink-0 mt-0.5"
+                                  />
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
+
               </div>
             )}
-
           </div>
 
           {/* ── RIGHT: Booking Form ── */}
