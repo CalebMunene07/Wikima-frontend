@@ -23,7 +23,14 @@ export default function TourDetailClient({ id }: { id: string }) {
   );
 
   const pricingTiers = tour.pricing.map((p) => p.tier);
+  const hasGroupPricing = tour.pricing.some(
+  (pkg) =>
+    pkg.priceUSD.includes("(2–3 pax)") ||
+    pkg.priceKES.includes("(2–3 pax)")
+);
 
+const getGroupPrices = (value: string) =>
+  value.split("/").map((part) => part.match(/[\d,]+/)?.[0] ?? "—");
   return (
     <main className="bg-white text-gray-900 min-h-screen">
       <div className="h-24" />
